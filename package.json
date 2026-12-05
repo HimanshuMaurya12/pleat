@@ -1,0 +1,68 @@
+{
+  "name": "pleat-cli",
+  "version": "0.1.0",
+  "description": "Lossless, portable working memory for long AI sessions: one Markdown file that any chat app or coding agent can pick up.",
+  "type": "module",
+  "bin": {
+    "pleat": "dist/pleat.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/types/index.d.ts",
+  "files": [
+    "dist",
+    "skills",
+    "prompts",
+    "docs/SPEC.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/core.test.ts test/store-hooks.test.ts test/e2e.test.ts",
+    "check:assets": "node scripts/check-assets.mjs",
+    "package:skill": "node scripts/package-skill.mjs",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build && npm run check:assets"
+  },
+  "keywords": [
+    "ai",
+    "llm",
+    "context",
+    "memory",
+    "handoff",
+    "agent-skills",
+    "mcp",
+    "claude",
+    "claude-code",
+    "chatgpt",
+    "gemini",
+    "codex",
+    "gemini-cli"
+  ],
+  "author": "Himanshu Maurya",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HimanshuMaurya12/pleat.git"
+  },
+  "homepage": "https://github.com/HimanshuMaurya12/pleat#readme",
+  "bugs": {
+    "url": "https://github.com/HimanshuMaurya12/pleat/issues"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "zod": "^4.6.7"
+  }
+}

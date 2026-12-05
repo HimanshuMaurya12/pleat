@@ -1,0 +1,15 @@
+{
+  "name": "pleat",
+  "description": "Pleat: lossless, portable working memory for long AI sessions.",
+  "owner": {
+    "name": "Himanshu Maurya",
+    "url": "https://github.com/HimanshuMaurya12"
+  },
+  "plugins": [
+    {
+      "name": "pleat",
+      "source": "./",
+      "description": "Press rules, decisions and exact values into one pleat file; unfold it in any chat or agent."
+    }
+  ]
+}

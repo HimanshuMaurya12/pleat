@@ -1,0 +1,27 @@
+{
+  "description": "Pleat: tell new sessions which pleats this project has, and make compaction keep rules, corrections and exact values word for word.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/pleat.mjs\" hook session-start",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/dist/pleat.mjs\" hook pre-compact",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

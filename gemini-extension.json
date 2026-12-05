@@ -1,0 +1,13 @@
+{
+  "name": "pleat",
+  "version": "0.1.0",
+  "description": "Lossless, portable working memory: press rules, decisions and exact values into one pleat file; unfold it in any chat or agent.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "pleat": {
+      "command": "node",
+      "args": ["${extensionPath}${/}dist${/}pleat.mjs", "mcp", "--dir", ".pleat"],
+      "cwd": "${workspacePath}"
+    }
+  }
+}

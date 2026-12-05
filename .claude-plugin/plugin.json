@@ -1,0 +1,43 @@
+{
+  "name": "pleat",
+  "displayName": "Pleat",
+  "version": "0.1.0",
+  "description": "Lossless, portable working memory for long sessions: press rules, decisions and exact values into one pleat file; unfold it in any chat or agent.",
+  "author": {
+    "name": "Himanshu Maurya",
+    "url": "https://github.com/HimanshuMaurya12"
+  },
+  "homepage": "https://github.com/HimanshuMaurya12/pleat",
+  "repository": "https://github.com/HimanshuMaurya12/pleat",
+  "license": "MIT",
+  "icon": "./assets/icon.png",
+  "keywords": ["context", "memory", "handoff", "compaction", "session"],
+  "network": {
+    "hosts": []
+  },
+  "commands": {
+    "press": {
+      "source": "./integrations/claude-code/commands/press.md",
+      "description": "Press what changed since the last press into this project's pleat"
+    },
+    "pass": {
+      "source": "./integrations/claude-code/commands/pass.md",
+      "description": "Press, then produce a handoff for another chat, app or agent"
+    },
+    "unfold": {
+      "source": "./integrations/claude-code/commands/unfold.md",
+      "description": "Load a pleat and continue from its NEXT step"
+    },
+    "status": {
+      "source": "./integrations/claude-code/commands/status.md",
+      "description": "Show this project's pleats and their next steps"
+    }
+  },
+  "hooks": "./integrations/claude-code/hooks.json",
+  "mcpServers": {
+    "pleat": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/dist/pleat.mjs", "mcp", "--dir", "${CLAUDE_PROJECT_DIR}/.pleat"]
+    }
+  }
+}
