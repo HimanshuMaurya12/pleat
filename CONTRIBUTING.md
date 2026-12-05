@@ -36,6 +36,6 @@ Node.js 20 or newer.
 ## Releasing
 
 1. Bump the version in `package.json`, `.claude-plugin/plugin.json` and `gemini-extension.json`, and add a `CHANGELOG.md` entry.
-2. `npm run build && npm run check:assets`, commit, and tag `vX.Y.Z`.
-3. Pushing the tag runs the release workflow, which attaches `pleat-skill.zip` to a GitHub release.
+2. `npm run build && npm run check:assets`, then commit and push.
+3. Either push a `vX.Y.Z` tag, or publish a release for a new `vX.Y.Z` tag from the GitHub **Releases** page. Both run the release workflow, which attaches `pleat-skill.zip` to the release.
 4. Publish to npm with `npm publish` (runs the full check first).
