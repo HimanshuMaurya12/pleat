@@ -217,7 +217,8 @@ describe('secrets', () => {
     ['GitHub token', 'ghp_1234567890abcdefghijABCDEFGHIJ123456'],
     ['Anthropic API key', 'sk-ant-api03-abcdefghijklmnopqrstuvwxyz'],
     ['OpenAI API key', 'sk-proj-abcdefghijklmnopqrstuvwx'],
-    ['Google API key', 'AIzaSyA1234567890abcdefghijklmnopqrstuv'],
+    // Built at runtime so no key-shaped literal sits in the repo (GitHub secret scanning flagged the old one).
+    ['Google API key', 'AIza' + 'X'.repeat(35)],
     ['Slack token', 'xoxb-123456789012-abcdefghij'],
     ['Hugging Face token', 'hf_abcdefghijklmnopqrstuvwxyz123456'],
     ['JSON Web Token', 'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.dozjgNryP4J3jVmNHl0w5N_XgL0n3I9PlFUP0THsR8U'],
